@@ -68,7 +68,7 @@ class IX83Unit2(PyMMCoreMicroscope):
     # untick (100 is about 5.5 V on the halogen).
     LAMP_ON_BRIGHTNESS = 120
 
-    # The "Illumination Control" dock of faro-napari, top to bottom (see
+    # The "Setup Control" dock of faro-napari, top to bottom (see
     # PyMMCoreMicroscope.NAPARI_CONTROLS for the entry types). The ZDC is the
     # "Autofocus" device (on/off: its ZDCEnabled property). The cfg has no
     # Core,AutoFocus line; Micro-Manager gives the core's autofocus role to

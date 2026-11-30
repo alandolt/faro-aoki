@@ -36,7 +36,7 @@ class Ti2E(PyMMCoreMicroscope):
     # (see PyMMCoreMicroscope.NAPARI_WIDGETS).
     NAPARI_WIDGETS = ["Stage Map"]
 
-    # The "Illumination Control" dock of faro-napari, top to bottom (see
+    # The "Setup Control" dock of faro-napari, top to bottom (see
     # PyMMCoreMicroscope.NAPARI_CONTROLS for the entry types). The condenser
     # is set once per objective here when the "Channel" group is used: the
     # "Channel_w_condenser" presets set it themselves.

@@ -7,7 +7,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
-    "faro",
+    "faro>=1.1.0",
 ]
 
 [project.entry-points."faro.microscopes"]

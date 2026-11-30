@@ -69,6 +69,10 @@ class IX83CSU(PyMMCoreMicroscope):
     NAPARI_AF_AXES = ()
     NAPARI_INCLUDE_Z = False
     NAPARI_INCLUDE_Z_TEXT = "Include Z (uncheck if AF is on)"
+    # Keep the shutter open within a Z stack: the laser shutter (100 ms) and
+    # the CSU shutter (50 ms) have long delays, so switching at every plane
+    # makes Z stacks slow.
+    NAPARI_KEEP_SHUTTER_OPEN = ("z",)
 
     # Toolbar buttons of the pertzlab pymmcore-widgets build in faro-napari
     # (see PyMMCoreMicroscope.NAPARI_WIDGETS).

@@ -63,8 +63,10 @@ class IX83CSU(PyMMCoreMicroscope):
     USE_AUTOFOCUS_EVENT = False
     USE_ONLY_PFS = False
     # Keep the ZDC on for the whole run instead of the MDA widget's hardware
-    # autofocus settings: faro-napari hides them and keeps them off.
-    HIDE_AUTOFOCUS = True
+    # autofocus: by default no autofocus axis and no Z per position (the ZDC
+    # sets Z). "Expert settings" in the MDA widget shows them.
+    NAPARI_AF_AXES = ()
+    NAPARI_INCLUDE_Z = False
     NAPARI_INCLUDE_Z_TEXT = "Include Z (uncheck if AF is on)"
 
     # Toolbar buttons of the pertzlab pymmcore-widgets build in faro-napari

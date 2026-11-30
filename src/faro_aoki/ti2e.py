@@ -26,6 +26,11 @@ class Ti2E(PyMMCoreMicroscope):
     CHANNEL_GROUP = "Channel"
     USE_AUTOFOCUS_EVENT = True
     USE_ONLY_PFS = False
+    # MDA widget defaults: hardware autofocus (PFS) at each position, no Z
+    # per position (the PFS sets Z). "Expert settings" in the MDA widget
+    # shows them.
+    NAPARI_AF_AXES = ("p",)
+    NAPARI_INCLUDE_Z = False
 
     # Toolbar buttons of the pertzlab pymmcore-widgets build in faro-napari
     # (see PyMMCoreMicroscope.NAPARI_WIDGETS).

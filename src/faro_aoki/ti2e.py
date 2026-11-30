@@ -2,7 +2,8 @@
 
 Hardware: Nikon Ti2-E stand (nosepiece, turrets, filter wheel, PFS, XY
 stage, DiaLamp), X-Cite XT600 LED for epifluorescence, Hamamatsu DCAM
-camera. Uses the default pymmcore-plus MDA engine.
+camera. ``PFSSettleMDAEngine`` can wait for the PFS after each hardware
+autofocus; the wait is 0 for now, so it runs like the default engine.
 
 No DMD: stimulation is whole-FOV only (``StimWholeFOV``), through a
 fluorescence preset such as ``GFP`` for blue light.
@@ -17,6 +18,7 @@ from faro.microscope.pymmcore import (
     PyMMCoreMicroscope,
 )
 from faro_aoki._config import load_system_configuration
+from faro_aoki._engine import PFSSettleMDAEngine
 
 
 class Ti2E(PyMMCoreMicroscope):
@@ -31,6 +33,7 @@ class Ti2E(PyMMCoreMicroscope):
     # shows them.
     NAPARI_AF_AXES = ("p",)
     NAPARI_INCLUDE_Z = False
+    NAPARI_INCLUDE_Z_TEXT = "Include Z (default off, as PFS sets Z)"
 
     # Toolbar buttons of the pertzlab pymmcore-widgets build in faro-napari
     # (see PyMMCoreMicroscope.NAPARI_WIDGETS).
@@ -95,6 +98,8 @@ class Ti2E(PyMMCoreMicroscope):
         self.mmc.setConfig("System", "Startup")
         self.mmc.setChannelGroup(self.CHANNEL_GROUP)
         self.POWER_PROPERTIES = self._led_power_properties()
+        self.engine = PFSSettleMDAEngine(self.mmc)
+        self.mmc.mda.set_engine(self.engine)
 
     def _led_power_properties(self) -> dict[str, tuple[str, str]]:
         """Map every LED preset to the LED's intensity property."""

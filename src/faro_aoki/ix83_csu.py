@@ -48,6 +48,7 @@ from faro.microscope.pymmcore import (
     PyMMCoreMicroscope,
 )
 from faro_aoki._config import load_system_configuration
+from faro_aoki._engine import ZDCSettleMDAEngine
 
 # Halogen lamp of the transmitted light path (DIA2), Brightness 0-255.
 DIALAMP = "TransmittedIllumination 2"
@@ -134,7 +135,7 @@ class IX83CSU(PyMMCoreMicroscope):
         self.init_scope()
 
     def init_scope(self):
-        """Load the config, apply startup, show all DMD pixels on, set the channel group."""
+        """Load config and startup, all DMD pixels on, set channel group and engine."""
         load_system_configuration(self.mmc, self.micromanager_config)
         self.mmc.setConfig("System", "Startup")
         self.slm_dev = self.mmc.getSLMDevice()
@@ -144,6 +145,8 @@ class IX83CSU(PyMMCoreMicroscope):
             self.mmc.setSLMPixelsTo(self.slm_dev, 255)
             self.mmc.displaySLMImage(self.slm_dev)
         self.mmc.setChannelGroup(self.CHANNEL_GROUP)
+        self.engine = ZDCSettleMDAEngine(self.mmc)
+        self.mmc.mda.set_engine(self.engine)
 
 
 class IX83CSUDMD(IX83CSU):

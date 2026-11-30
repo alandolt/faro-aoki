@@ -169,7 +169,7 @@ lines = [
     "ConfigGroup,System,Startup,EpiShutter 1,State,1",
     "ConfigGroup,System,Startup,EpiShutter 2,State,1",
     "# Halogen dark at startup (the adapter has no on/off, only Brightness 0-255). Set one",
-    "# brightness at the start of an experiment (Halogen slider in faro-napari) and keep it;",
+    "# brightness at the start of an experiment (Transmitted Lamp slider in faro-napari) and keep it;",
     "# BF and DIC differ by exposure time. DiaShutter closed: the Trans_* presets open it.",
     f"ConfigGroup,System,Startup,{LAMP},Brightness,0",
     "ConfigGroup,System,Startup,DiaShutter,State,0",

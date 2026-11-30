@@ -92,7 +92,7 @@ class IX83CSU(PyMMCoreMicroscope):
     # Trans_BF_OptoBlue. The Polarizer row overrides it by hand.
     NAPARI_CONTROLS = [
         "Light",
-        (DIALAMP, "Brightness", "DIALamp"),
+        (DIALAMP, "Brightness", "Transmitted Lamp"),
         PropertyToggle(DIALAMP, "Brightness", LAMP_ON_BRIGHTNESS, "Lamp on"),
         "Transmitted path",
         ("Condenser turret", "Label", "Condenser"),

@@ -46,7 +46,7 @@ class Ti2E(PyMMCoreMicroscope):
     NAPARI_CONTROLS = [
         "Light",
         ("LED1 Device", "L.15 Intensity", "LedEpi"),
-        ("DiaLamp", "Intensity", "DiaLamp"),
+        ("DiaLamp", "Intensity", "Transmitted Lamp"),
         "Transmitted path",
         ("CondenserTurret", "Label", "Condenser"),
         "Filters",

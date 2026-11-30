@@ -23,7 +23,7 @@ the Aoki lab (`faro_aoki.ix83_unit2.IX83Unit2`, config `IX83Unit2.cfg`).
 - **No DMD.** Stimulation is whole-FOV only (`StimWholeFOV`), with the cyan LED of the `GFP` preset as blue light.
 - **One Spectra LED per preset.** The Lumencor Spectra X is the shutter of every fluorescence preset, and each preset turns on one of its LEDs. `IX83Unit2.POWER_PROPERTIES` maps the preset to that LED's level (0-99), so `PowerChannel(config=..., power=...)` sets it.
 - **Give every fluorescence channel a power.** The presets store none, so a channel without a power uses the level the LED had last (99 after the Spectra powers on). Use `PowerChannel` with `group=mic.CHANNEL_GROUP` also for stim and ref channels: a plain dict there loses its `power`.
-- **Transmitted light takes no power.** The `Trans_*` presets use the halogen lamp. Set its brightness once (Halogen slider of the Illumination Control dock); a `Trans_*` channel with a power raises an error.
+- **Transmitted light takes no power.** The `Trans_*` presets use the halogen lamp. Set its brightness once (Transmitted Lamp slider of the Illumination Control dock); a `Trans_*` channel with a power raises an error.
 - **PVCAM camera.** The camera hands out each snapped frame only once. `open_napari(mic)` and `faro-napari ix83unit2` install a cache so napari-micromanager can read it twice. Stop **Live** before a snap or a run.
 - **Focus.** The ZDC is the continuous focus (`ZDC` toggle in the Illumination Control dock).
 - **Preset mapping from the Pertzlab scopes:** `miRFP` is `iRFP`, `mScarlet3` is `RFP`, `CyanStim` is `GFP`, `mCitrine` is `YFP`. The `_glass` presets use a BK7 glass plate instead of the Di01 dichroic in Dichroic 2; the examples use the plain presets.

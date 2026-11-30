@@ -84,7 +84,7 @@ class IX83Unit2(PyMMCoreMicroscope):
         ("Spectra", "Teal_Level", "Teal"),
         ("Spectra", "Green_Level", "Green"),
         ("Spectra", "Red_Level", "Red"),
-        (DIALAMP, "Brightness", "Halogen"),
+        (DIALAMP, "Brightness", "Transmitted Lamp"),
         PropertyToggle(DIALAMP, "Brightness", LAMP_ON_BRIGHTNESS, "Lamp on"),
         "Transmitted path",
         ("Condenser turret", "Label", "Condenser"),
@@ -121,7 +121,7 @@ class IX83Unit2(PyMMCoreMicroscope):
     #
     # The Trans_* presets (transmitted light) are left out on purpose: the
     # halogen is set to one Brightness (0-255) at the start of the experiment
-    # (Halogen slider in faro-napari, or mmc.setProperty(DIALAMP, "Brightness",
+    # (Transmitted Lamp slider in faro-napari, or mmc.setProperty(DIALAMP, "Brightness",
     # ...)) and stays there. BF and DIC differ by exposure time, not lamp
     # power, so the lamp is never changed per frame. A Trans_* channel given a
     # power raises in resolve_power(). The IX83 adapter has no lamp on/off;

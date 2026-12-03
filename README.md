@@ -2,10 +2,9 @@
 
 Aoki lab microscopes for [faro](https://github.com/pertzlab/faro).
 
-faro-aoki takes faro from [alandolt/faro](https://github.com/alandolt/faro)
-`main`, a fork of pertzlab/faro with the lab-package support (scope entry
-points, `faro.testing`, `NAPARI_CONTROLS`) that pertzlab/faro does not have
-yet. It switches back to pertzlab/faro once that support is merged there.
+faro-aoki takes faro 2.0 or newer from [pertzlab/faro](https://github.com/pertzlab/faro)
+`main`. faro 2.0 has the lab-package support (scope entry points,
+`faro.testing`, `NAPARI_CONTROLS`) that faro-aoki needs.
 
 | Name | Class | Hardware | Config |
 |------|-------|----------|--------|
@@ -71,7 +70,7 @@ code/
 
 ```toml
 [tool.uv]
-# faro-aoki pins faro to alandolt/faro main; this replaces that pin with the clone.
+# faro-aoki pins faro to pertzlab/faro main; this replaces that pin with the clone.
 # It replaces every faro requirement, so list the faro extras you need here,
 # e.g. ["faro[cellpose]"].
 override-dependencies = ["faro"]
@@ -84,8 +83,8 @@ faro-aoki = { path = "../../faro-aoki", editable = true }
 Without the override, uv stops with "conflicting URLs for package `faro`".
 With `override-dependencies = ["faro"]`, faro extras given in `dependencies`
 (e.g. `faro[cellpose]`) are dropped silently, so put them in the override.
-The same holds for any faro source other than alandolt/faro main, e.g. a `rev`
-pin or pertzlab/faro.
+The same holds for any faro source other than pertzlab/faro main, e.g. a `rev`
+pin or a fork.
 After adding or renaming a scope in `pyproject.toml`, run `uv sync` (a running
 Jupyter kernel needs a restart) so the new name is registered.
 

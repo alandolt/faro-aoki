@@ -27,7 +27,7 @@ folder faro is started from. Tested on the microscope
 with the offline Windows 7 bundle: copying ``MT_Polygon400_SDK`` into
 ``C:\\faro-aoki-w7`` (the working directory there) makes the Polygon work.
 
-Two classes share ``ix83csu.cfg`` (the DMD is always connected):
+Three classes; the first two share ``ix83csu.cfg`` (the DMD is connected):
 
 - ``IX83CSU``: the DMD shows all pixels on and is not calibrated. Whole-FOV
   stimulation (``StimWholeFOV``) is a plain channel preset, no custom MDA:
@@ -35,6 +35,8 @@ Two classes share ``ix83csu.cfg`` (the DMD is always connected):
   for example ``GFP`` for 488 nm.
 - ``IX83CSUDMD``: adds faro's DMD for patterned stimulation; run
   ``mic.calibrate_dmd(Channel("DMD", exposure=...))`` before a stim experiment.
+- ``IX83CSUNoDMD``: ``ix83csu_nodmd.cfg`` has no Polygon device and no ``DMD``
+  preset, for when the Polygon is not connected or not wanted.
 """
 
 from importlib.resources import files
@@ -168,3 +170,9 @@ class IX83CSUDMD(IX83CSU):
             resolve_power=self.resolve_power,
             affine_matrix=affine_calibration_matrix,
         )
+
+
+class IX83CSUNoDMD(IX83CSU):
+    """IX83 CSU-W1 without the Polygon DMD (no device, no ``DMD`` preset)."""
+
+    MICROMANAGER_CONFIG = str(files("faro_aoki") / "configs" / "ix83csu_nodmd.cfg")

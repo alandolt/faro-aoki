@@ -21,7 +21,6 @@ SCOPES = {
     "ti2e": "faro_aoki.ti2e:Ti2E",
     "ix83csu": "faro_aoki.ix83_csu:IX83CSU",
     "ix83csudmd": "faro_aoki.ix83_csu:IX83CSUDMD",
-    "ix83csunodmd": "faro_aoki.ix83_csu:IX83CSUNoDMD",
 }
 
 

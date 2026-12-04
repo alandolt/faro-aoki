@@ -10,8 +10,8 @@ faro-aoki takes faro 2.0 or newer from [pertzlab/faro](https://github.com/pertzl
 |------|-------|----------|--------|
 | `ix83unit2` | `faro_aoki.ix83_unit2.IX83Unit2` | Olympus IX83 (unit no. 2), Lumencor Spectra X, Teledyne Photometrics Prime Sigma (PVCAM) | `IX83Lumencor2.cfg` |
 | `ti2e` | `faro_aoki.ti2e.Ti2E` | Nikon Ti2-E, X-Cite XT600, Hamamatsu DCAM camera; no DMD | `NikonTi2e.cfg` |
-| `ix83csu` | `faro_aoki.ix83_csu.IX83CSU` | Olympus IX83 + Yokogawa CSU-W1, OBIS lasers (manual) with NI-DAQ shutters, Hamamatsu Orca Fusion BT; Mightex Polygon DMD shows all pixels on; whole-FOV stimulation through the `DMD` preset or a CSU laser preset | `ix83csu.cfg` |
-| `ix83csudmd` | `faro_aoki.ix83_csu.IX83CSUDMD` | as `ix83csu`, with patterned DMD stimulation (`calibrate_dmd()`) | `ix83csu.cfg` |
+| `ix83csu` | `faro_aoki.ix83_csu.IX83CSU` | Olympus IX83 + Yokogawa CSU-W1, OBIS lasers (manual) with NI-DAQ shutters, Hamamatsu Orca Fusion BT; no Polygon device in Micro-Manager; whole-FOV stimulation through the `DMD` preset or a CSU laser preset | `ix83csu.cfg` |
+| `ix83csudmd` | `faro_aoki.ix83_csu.IX83CSUDMD` | as `ix83csu`, with the Mightex Polygon DMD and patterned stimulation (`calibrate_dmd()`) | `ix83csudmd.cfg` |
 
 The Micro-Manager configs ship inside the package
 ([`src/faro_aoki/configs/`](src/faro_aoki/configs/)), so a class finds its
@@ -19,7 +19,7 @@ config on every PC. Micro-Manager itself is expected at
 `C:\Program Files\Micro-Manager-2.0`, on the Ti2-E at
 `C:\Program Files\Micro-Manager-2.0_api75`.
 
-Mightex Polygon400 (`ix83csu`): `MT_Polygon400_SDK.dll` goes into the
+Mightex Polygon400 (`ix83csudmd`): `MT_Polygon400_SDK.dll` goes into the
 Micro-Manager folder. The SDK also needs the `MT_Polygon400_SDK` folder from
 the PolyScan2 installer (it holds the `<device>.dcg` file of the Polygon) in
 the working directory. Put the folder in both places: the Micro-Manager folder

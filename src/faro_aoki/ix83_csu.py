@@ -27,16 +27,16 @@ folder faro is started from. Tested on the microscope
 with the offline Windows 7 bundle: copying ``MT_Polygon400_SDK`` into
 ``C:\\faro-aoki-w7`` (the working directory there) makes the Polygon work.
 
-Three classes; the first two share ``ix83csu.cfg`` (the DMD is connected):
+Two classes, one cfg each; both have the ``DMD`` channel preset:
 
-- ``IX83CSU``: the DMD shows all pixels on and is not calibrated. Whole-FOV
-  stimulation (``StimWholeFOV``) is a plain channel preset, no custom MDA:
-  ``DMD`` (CoolLED through the all-on DMD) or a laser preset through the CSU,
-  for example ``GFP`` for 488 nm.
-- ``IX83CSUDMD``: adds faro's DMD for patterned stimulation; run
+- ``IX83CSU`` (``ix83csu.cfg``): no Polygon device, so Micro-Manager does not
+  load or set the DMD. Whole-FOV stimulation (``StimWholeFOV``) is a plain
+  channel preset, no custom MDA: ``DMD`` (CoolLED through the Polygon, in the
+  state it is in) or a laser preset through the CSU, for example ``GFP`` for
+  488 nm.
+- ``IX83CSUDMD`` (``ix83csudmd.cfg``): with the Polygon device and faro's DMD
+  for patterned stimulation; run
   ``mic.calibrate_dmd(Channel("DMD", exposure=...))`` before a stim experiment.
-- ``IX83CSUNoDMD``: ``ix83csu_nodmd.cfg`` has no Polygon device and no ``DMD``
-  preset, for when the Polygon is not connected or not wanted.
 """
 
 from importlib.resources import files
@@ -57,7 +57,7 @@ DIALAMP = "TransmittedIllumination 2"
 
 
 class IX83CSU(PyMMCoreMicroscope):
-    """IX83 CSU-W1; the DMD shows all pixels on (whole-FOV stimulation)."""
+    """IX83 CSU-W1 without the Polygon device (whole-FOV stimulation)."""
 
     MICROMANAGER_PATH = "C:\\Program Files\\Micro-Manager-2.0"
     # Shipped with the package.
@@ -141,7 +141,8 @@ class IX83CSU(PyMMCoreMicroscope):
         self.init_scope()
 
     def init_scope(self):
-        """Load config and startup, all DMD pixels on, set channel group and engine."""
+        """Load config and startup, all DMD pixels on if the cfg has the DMD,
+        set channel group and engine."""
         load_system_configuration(self.mmc, self.micromanager_config)
         self.mmc.setConfig("System", "Startup")
         self.slm_dev = self.mmc.getSLMDevice()
@@ -158,6 +159,8 @@ class IX83CSU(PyMMCoreMicroscope):
 class IX83CSUDMD(IX83CSU):
     """IX83 CSU-W1 with patterned DMD stimulation (faro's ``DMD``)."""
 
+    MICROMANAGER_CONFIG = str(files("faro_aoki") / "configs" / "ix83csudmd.cfg")
+
     def __init__(
         self,
         micromanager_path: str | None = None,
@@ -170,9 +173,3 @@ class IX83CSUDMD(IX83CSU):
             resolve_power=self.resolve_power,
             affine_matrix=affine_calibration_matrix,
         )
-
-
-class IX83CSUNoDMD(IX83CSU):
-    """IX83 CSU-W1 without the Polygon DMD (no device, no ``DMD`` preset)."""
-
-    MICROMANAGER_CONFIG = str(files("faro_aoki") / "configs" / "ix83csu_nodmd.cfg")

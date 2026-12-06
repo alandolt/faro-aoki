@@ -12,3 +12,4 @@ uv.lock
 
 # Data written by the example notebooks
 examples/**/data/
+drivers/micromanager-csu/
